@@ -1,7 +1,7 @@
 #navbar {
   display: flex;
   align-items: center;
-  height: 60px;
+  height: 50px;
   border: 1px solid var(--border);
 }
 
@@ -31,12 +31,22 @@
   width: 100%;
 }
 
-#camera {
+/* #camera {
   border-right: 1px solid var(--border);
-}
+} */
 
 #camera img{
   width: 100%;
+}
+
+#terminal{
+  background-color: black;
+  height: 40%;
+  padding: 1%;
+
+  p{
+    color: var(--accent);
+  }
 }
 
 #left {
@@ -50,9 +60,9 @@
 
 
 #spacer {
-  height: 88px;
+  height: 20px;
   border-top: 1px solid var(--border);
   @media (max-width: 1024px) {
-    height: 48px;
+    height: 20px;
   }
 }

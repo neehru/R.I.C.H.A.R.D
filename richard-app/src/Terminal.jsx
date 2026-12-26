@@ -4,7 +4,7 @@ function Terminal(){
     return(
         <>
             <section id="terminal">
-                <h1>Terminal here</h1>
+                <p>Terminal here</p>
             </section>
         </>
     )

@@ -16,11 +16,10 @@ function App() {
         </div>
         <div id="right">
           <Camera />
-          <p>right</p>
         </div>
       </section>
 
-      {/* <section id="spacer"></section> */}
+      <section id="spacer"></section>
     </>
   )
 }
