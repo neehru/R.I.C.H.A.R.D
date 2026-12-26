@@ -7,15 +7,16 @@ var ros = new ROSLIB.Ros({
 ros.on("connection", function() {
     console.log("Connected to websocket server");
     // subscribing to camera topic once connected
-    var camera_listener =  new ROSLIB.Topic({
-        ros: ros,
-        name: "/camera/image_raw",
-        messageType: "sensor_msgs/msg/Image"
-    });
-    camera_listener.subscribe(function(message){
-        console.log("Recieved msg on " + camera_listener.name + ": " + message.data);
-        // camera_listener.unsubscribe();
-    });
+    // DON'T NEED FOR CAMERA, but will need for imu and publishing to teleop etc
+    // var camera_listener =  new ROSLIB.Topic({
+    //     ros: ros,
+    //     name: "/camera/image_raw",
+    //     messageType: "sensor_msgs/msg/Image"
+    // });
+    // camera_listener.subscribe(function(message){
+    //     console.log("Recieved msg on " + camera_listener.name + ": " + message.data);
+    //     // camera_listener.unsubscribe();
+    // });
 });
 
 ros.on('error', function(error) {
