@@ -1,5 +1,7 @@
 import './App.css'
 
+// ros2 run web_video_server web_video_server
+
 function Camera(){
     return(
         <>
