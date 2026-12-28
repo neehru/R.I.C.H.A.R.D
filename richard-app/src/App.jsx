@@ -11,7 +11,6 @@ function App() {
       <Navbar />
       <section id="main">
         <div id="left">
-          <p>left</p>
           <Terminal />
         </div>
         <div id="right">

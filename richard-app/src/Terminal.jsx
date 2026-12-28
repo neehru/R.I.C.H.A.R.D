@@ -4,7 +4,12 @@ function Terminal(){
     return(
         <>
             <section id="terminal">
-                <p>Terminal here</p>
+                <div id="terminal_header">
+                    <p>bar</p>
+                </div>
+                <div id="terminal_body">
+                    <p>Terminal here</p>
+                </div>
             </section>
         </>
     )
