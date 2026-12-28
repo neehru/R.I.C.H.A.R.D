@@ -75,8 +75,20 @@
 }
 
 #terminal_body p{
-  color: var(--accent);
   padding: 1%;
+}
+
+.heading{
+  color: var(--accent);
+  font-weight: bold;
+}
+
+.whiteText{
+  color: var(--text-h)
+}
+
+.message{
+  color: var(--text);
 }
 
 #spacer {
