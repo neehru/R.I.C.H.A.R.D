@@ -60,6 +60,7 @@
   background-color: var(--text);
   display: flex;
   justify-content: center;
+  border-radius: 16px 16px 0 0;
 }
 
 #terminal_header p{
@@ -70,6 +71,7 @@
 #terminal_body{
   background-color: black;
   flex: 1;
+  border-radius: 0 0 16px 16px;
 }
 
 #terminal_body p{

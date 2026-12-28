@@ -5,7 +5,7 @@ function Terminal(){
         <>
             <section id="terminal">
                 <div id="terminal_header">
-                    <p>bar</p>
+                    <p>R.I.C.H.A.R.D ~ bash</p>
                 </div>
                 <div id="terminal_body">
                     <p>Terminal here</p>
