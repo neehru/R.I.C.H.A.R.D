@@ -3,6 +3,8 @@ import './App.css'
 import Navbar from './Navbar'
 import Camera from './Camera'
 import Terminal from './Terminal'
+import TeleopToggleButton from './TeleopToggleButton'
+
 
 // message to user when they open app for first time
 let initialTerminalMessage = [{id: 0, messageType: "welcome", 
@@ -30,6 +32,7 @@ function App() {
           <button onClick={() => MessageToTerminal("test", "Test message here")}>
             Test terminal
           </button>
+          <TeleopToggleButton />
           <Terminal terminalMessages={ terminalMessages }/>
         </div>
         <div id="right">
