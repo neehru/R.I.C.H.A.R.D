@@ -1,9 +1,8 @@
 import './App.css'
-import { MessageToTerminal } from './Terminal'
 
 // ros2 run web_video_server web_video_server
 
-function Camera(){
+function Camera( {MessageToTerminal }){
     return(
         <>
             <section id="camera">
