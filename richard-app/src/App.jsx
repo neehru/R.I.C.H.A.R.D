@@ -29,9 +29,6 @@ function App() {
       <Navbar />
       <section id="main">
         <div id="left">
-          <button onClick={() => MessageToTerminal("test", "Test message here")}>
-            Test terminal
-          </button>
           <TeleopToggleButton MessageToTerminal={ MessageToTerminal }/>
           <Terminal terminalMessages={ terminalMessages }/>
         </div>
