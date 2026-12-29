@@ -37,7 +37,9 @@ function App() {
         </div>
       </section>
 
-      <section id="spacer"></section>
+      <section id="spacer">
+        <p>Neehru Tumber, 2027</p>
+      </section>
     </>
   )
 }
