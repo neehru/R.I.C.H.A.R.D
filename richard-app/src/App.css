@@ -40,6 +40,13 @@
   }
 }
 
+#toggleButton{
+  display: flex;
+  flex-direction: row;
+  p{
+    padding:10px;
+  }
+}
 
 /* editted default togglebutton css colours and style */
 #toggleButton .MuiToggleButtonGroup-root {

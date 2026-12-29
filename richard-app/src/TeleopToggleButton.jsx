@@ -30,6 +30,7 @@ function TeleopToggleButton( {MessageToTerminal} ) {
         <ToggleButton value="keyboard"><KeyboardIcon /></ToggleButton>
         <ToggleButton value="controller"><SportsEsportsIcon /></ToggleButton>
       </ToggleButtonGroup>
+      <p>Linear + angular x,y,z info here</p>
     </section>
   );
 }
