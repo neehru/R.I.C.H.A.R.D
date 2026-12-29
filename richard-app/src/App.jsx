@@ -32,7 +32,7 @@ function App() {
           <button onClick={() => MessageToTerminal("test", "Test message here")}>
             Test terminal
           </button>
-          <TeleopToggleButton />
+          <TeleopToggleButton MessageToTerminal={ MessageToTerminal }/>
           <Terminal terminalMessages={ terminalMessages }/>
         </div>
         <div id="right">

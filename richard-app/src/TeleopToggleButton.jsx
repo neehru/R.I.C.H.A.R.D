@@ -4,24 +4,30 @@ import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import KeyboardIcon from '@mui/icons-material/Keyboard';
 import SportsEsportsIcon from '@mui/icons-material/SportsEsports';
 
-function TeleopToggleButton() {
-  const [alignment, setAlignment] = React.useState('web');
+function TeleopToggleButton( {MessageToTerminal} ) {
+  const [alignment, setAlignment] = React.useState('keyboard');
 
+  // TODO: check that controller connected to laptop
   const handleChange = (event, newAlignment) => {
-    setAlignment(newAlignment);
+    if (newAlignment != null){
+      MessageToTerminal("control", "Control the rover using the "+ newAlignment);
+      setAlignment(newAlignment); 
+    }
   };
 
   return (
-    <ToggleButtonGroup
-      color="white"
-      value={alignment}
-      exclusive
-      onChange={console.log("clicked")}
-      aria-label="Platform"
-    >
-      <ToggleButton value="Keyboard"><KeyboardIcon /></ToggleButton>
-      <ToggleButton value="Controller"><SportsEsportsIcon /></ToggleButton>
-    </ToggleButtonGroup>
+    <section id="toggleButton">
+      <ToggleButtonGroup
+        color="primary"
+        value={alignment}
+        exclusive
+        onChange={handleChange}
+        aria-label="Platform"
+      >
+        <ToggleButton value="keyboard"><KeyboardIcon /></ToggleButton>
+        <ToggleButton value="controller"><SportsEsportsIcon /></ToggleButton>
+      </ToggleButtonGroup>
+    </section>
   );
 }
 

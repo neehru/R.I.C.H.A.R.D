@@ -41,6 +41,35 @@
 }
 
 
+/* editted default togglebutton css colours and style */
+#toggleButton .MuiToggleButtonGroup-root {
+  color: var(--text);
+  border: 1px solid var(--text);
+  border-radius: 40px;
+}
+
+#toggleButton .MuiToggleButton-root {
+  color: rgba(0, 0, 0, 0.54);
+  border-color: rgba(0, 0, 0, 0.12);
+  background-color: transparent;
+  border-radius: 40px;
+}
+
+#toggleButton .MuiToggleButton-root:hover {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
+/* selected */
+#toggleButton .MuiToggleButton-root.Mui-selected {
+  color: var(--accent);
+  background-color: rgba(210, 142, 25, 0.08);
+}
+
+#toggleButton .MuiToggleButton-root.Mui-selected:hover {
+  background-color: rgba(210, 142, 25, 0.12);
+}
+
+
 #right{
   width: 100%;
 }
