@@ -73,6 +73,8 @@
   flex: 1;
   border-radius: 0 0 16px 16px;
   overflow-y: scroll;
+  display: flex;
+  flex-direction: column-reverse;
 }
 
 #terminal_body p{

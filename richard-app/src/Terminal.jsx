@@ -10,7 +10,7 @@ function Terminal({ terminalMessages }){
                     <p>R.I.C.H.A.R.D ~ bash</p>
                 </div>
                 <div id="terminal_body">
-                    {terminalMessages.map(tl => (
+                    {[...terminalMessages].reverse().map(tl => (
                         <p key={tl.id}>
                             <span className="heading"> {tl.messageType}@R.I.C.H.A.R.D</span>
                             <span className="whiteText">: ~$ </span>
