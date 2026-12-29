@@ -15,6 +15,9 @@ function TeleopToggleButton( {MessageToTerminal} ) {
     }
   };
 
+  React.useEffect(() => {MessageToTerminal("control", 
+    "Control the rover using the keyboard. Connect an xbox controller and click toggle above to change the control method");},[]);
+
   return (
     <section id="toggleButton">
       <ToggleButtonGroup

@@ -8,7 +8,7 @@ function Camera( {MessageToTerminal }){
             <section id="camera">
                 <img src="http://localhost:8080/stream?topic=/camera/image_raw"
                     alt="camera feed"
-                    onLoad={() => MessageToTerminal("status", "Camera feed connected")}
+                    onLoad={() => MessageToTerminal("camera", "Camera feed connected")}
                     onError={() => MessageToTerminal("error", "Camera feed failed to load. Is web_video_server running?")}
                 />
             </section>
