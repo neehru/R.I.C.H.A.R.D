@@ -4,6 +4,7 @@ import Navbar from './Navbar'
 import Camera from './Camera'
 import Terminal from './Terminal'
 import TeleopToggleButton from './TeleopToggleButton'
+import KeyPressed from './KeyPressed'
 
 
 // message to user when they open app for first time
@@ -30,6 +31,7 @@ function App() {
       <section id="main">
         <div id="left">
           <TeleopToggleButton MessageToTerminal={ MessageToTerminal }/>
+          <KeyPressed />
           <Terminal terminalMessages={ terminalMessages }/>
         </div>
         <div id="right">

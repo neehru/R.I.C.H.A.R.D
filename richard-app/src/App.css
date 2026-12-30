@@ -51,7 +51,7 @@
 /* editted default togglebutton css colours and style */
 #toggleButton .MuiToggleButtonGroup-root {
   color: var(--text);
-  border: 1px solid var(--text);
+  border: 1px solid var(--border);
   border-radius: 40px;
 }
 
