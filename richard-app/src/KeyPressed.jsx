@@ -1,14 +1,19 @@
 import { useEffect } from "react";
+import { CmdVelPublish } from "./roslib";
 
 // https://stackoverflow.com/questions/61740073/how-to-detect-keydown-anywhere-on-page-in-a-react-app
 
-let currentKey = '';
+// let currentKey = '';
+let moveKeys = ['w', 'W', 'a', 'A', 's', 'S', 'd', 'D']
 
 function KeyPressed() {
     useEffect(() => {
         function handleKeyDown(e) {
-            console.log(e.key);
-            currentKey = e.key
+            if (moveKeys.includes(e.key)){
+                console.log(e.key);
+                // publish to cmd_vel pass e.key as param
+                CmdVelPublish();
+            }
         }
 
         document.addEventListener('keydown', handleKeyDown);
@@ -19,6 +24,6 @@ function KeyPressed() {
         }
     }, []);
 
-  return <div>Keydown: {currentKey}</div>;
+//   return <div>Keydown: {currentKey}</div>;
 }
 export default KeyPressed;

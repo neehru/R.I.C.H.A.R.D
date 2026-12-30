@@ -5,6 +5,7 @@ import Camera from './Camera'
 import Terminal from './Terminal'
 import TeleopToggleButton from './TeleopToggleButton'
 import KeyPressed from './KeyPressed'
+import Roslib from './roslib.jsx'
 
 
 // message to user when they open app for first time
@@ -33,6 +34,7 @@ function App() {
           <TeleopToggleButton MessageToTerminal={ MessageToTerminal }/>
           <KeyPressed />
           <Terminal terminalMessages={ terminalMessages }/>
+          <Roslib />
         </div>
         <div id="right">
           <Camera MessageToTerminal={ MessageToTerminal }/>
