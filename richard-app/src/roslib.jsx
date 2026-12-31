@@ -9,13 +9,21 @@ var ros = new ROSLIB.Ros({
     url: "ws://localhost:9090"
 });
 
-// subscribing to /cmd_vel topic once connected
+// publishing to /cmd_vel topic once connected
 var teleop_publisher =  new ROSLIB.Topic({
     ros: ros,
     name: "/cmd_vel",
     messageType: "geometry_msgs/msg/Twist"
 });
 
+teleop_publisher.subscribe(function (message) {
+    console.log(
+        "Received message on " + teleop_publisher.name + ", linear_x: " + message.linear.x + " angular_z: " + message.angular.z
+    );
+});
+
+// TODO: add limits
+// TODO: fix turning issue it continues turning in same direction
 function updateSpeed(key){
 
     switch (key){
