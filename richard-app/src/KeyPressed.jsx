@@ -12,7 +12,7 @@ function KeyPressed() {
             if (moveKeys.includes(e.key)){
                 console.log(e.key);
                 // publish to cmd_vel pass e.key as param
-                CmdVelPublish();
+                CmdVelPublish(e.key.toLowerCase());
             }
         }
 

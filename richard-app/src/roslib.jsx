@@ -2,8 +2,8 @@ import * as ROSLIB from "roslib";
 
 // ros2 launch rosbridge_server rosbridge_websocket_launch.xml
 
-let x_linear = 10; let y_linear = 0; let z_linear = 0;
-let x_angular = 10; let y_angular = 0; let z_angular = 0;
+let x_linear = 0; let y_linear = 0; let z_linear = 0;
+let x_angular = 0; let y_angular = 0; let z_angular = 0;
 
 var ros = new ROSLIB.Ros({
     url: "ws://localhost:9090"
@@ -16,7 +16,43 @@ var teleop_publisher =  new ROSLIB.Topic({
     messageType: "geometry_msgs/msg/Twist"
 });
 
-export function CmdVelPublish(){
+function updateSpeed(key){
+
+    switch (key){
+        case "w":
+            if (x_linear == 0){
+                x_linear = 0.5;
+            } else {
+                x_linear = x_linear*1.1
+            }
+        break;
+        case "a":
+            if (z_angular == 0){
+                z_angular = 1;
+            } else {
+                z_angular = z_angular*1.1
+            }
+        break;
+        case "s":
+            x_linear = 0;
+            z_linear = 0;
+            x_angular = 0;
+            z_angular = 0;
+        break;
+        case "d":
+            if (z_angular == 0){
+                z_angular = -1;
+            } else {
+                z_angular = z_angular*1.1
+            }
+        break;
+    }
+}
+
+export function CmdVelPublish(key){
+
+    updateSpeed(key);
+
     var twist = {
         linear: {
         x: x_linear,
@@ -29,7 +65,6 @@ export function CmdVelPublish(){
         z: z_angular,
         },
     };
-        console.log("in cmd vel");
     teleop_publisher.publish(twist);
 }
 
