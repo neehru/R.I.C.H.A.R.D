@@ -40,9 +40,32 @@
   }
 }
 
+#speedTurnVisuals{
+  flex:1;
+  display: flex;
+}
+
+#speedVisuals, #turnVisuals{
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  /* flex-direction: row; */
+  p {
+    white-space: nowrap;
+  }
+
+}
+
+#speedCanvas{
+  flex: 1;
+  min-width: 0;
+}
+
+
 #toggleButton{
   display: flex;
   flex-direction: row;
+  align-items: flex-start; 
   p{
     padding:10px;
   }

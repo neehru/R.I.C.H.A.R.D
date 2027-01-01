@@ -4,6 +4,7 @@ import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import KeyboardIcon from '@mui/icons-material/Keyboard';
 import SportsEsportsIcon from '@mui/icons-material/SportsEsports';
 import { useState } from 'react';
+import SpeedTurnVisualisation from './SpeedTurnVisualisation';
 
 let showSpeedTurn = () => {};
 
@@ -40,7 +41,8 @@ function TeleopToggleButton( {MessageToTerminal} ) {
         <ToggleButton value="keyboard"><KeyboardIcon /></ToggleButton>
         <ToggleButton value="controller"><SportsEsportsIcon /></ToggleButton>
       </ToggleButtonGroup>
-      <p>{speedTurn.linear} {speedTurn.angular}</p>
+      <SpeedTurnVisualisation speedTurn = {speedTurn}/>
+      {/* <p>{speedTurn.linear} {speedTurn.angular}</p> */}
     </section>
   );
 }
