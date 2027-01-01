@@ -54,12 +54,15 @@
     white-space: nowrap;
   }
 
+  canvas{
+    align-self: center; 
+  }
+
 }
 
 #speedCanvas{
   flex: 1;
   min-width: 0;
-  align-self: center; 
 }
 
 

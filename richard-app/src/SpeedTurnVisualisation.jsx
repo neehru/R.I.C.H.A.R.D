@@ -9,6 +9,7 @@ function SpeedTurnVisualisation( { speedTurn }){
         if (canvas != null){
             // let canvas = document.getElementById("speedCanvas");
             let ctx = canvas.getContext("2d");
+            ctx.clearRect(0, 0, canvas.width, canvas.height); 
             ctx.fillStyle = "red";
             ctx.fillRect(0, 0, ((speed/maxSpeed)*canvas.width), canvas.height/4);
         }
