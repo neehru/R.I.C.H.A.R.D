@@ -5,7 +5,7 @@ import { UpdateGuiSpeedTurn } from "./TeleopToggleButton";
 // these vals with get overwritten after subscribing to topic
 let x_linear = 0; let y_linear = 0; let z_linear = 0;
 let x_angular = 0; let y_angular = 0; let z_angular = 0;
-let speedTurn = {linear: 0, angular: 0};
+let speedTurn = {};
 
 var ros = new ROSLIB.Ros({
     url: "ws://localhost:9090"
@@ -19,11 +19,10 @@ var teleop_publisher =  new ROSLIB.Topic({
 });
 
 teleop_publisher.subscribe(function (message) {
-    speedTurn = {linear: message.linear.x, angular: message.angular.z};
+    x_linear = message.linear.x;
+    z_angular = message.angular.z;
+    speedTurn = {linear: x_linear, angular: z_angular};
     UpdateGuiSpeedTurn(speedTurn);
-    console.log(
-        "Roslib message on " + teleop_publisher.name + ", linear_x: " + message.linear.x + " angular_z: " + message.angular.z
-    );
 });
 
 
@@ -42,8 +41,13 @@ function updateSpeed(key){
         case "a":
             if (z_angular == 0){
                 z_angular = 1;
+            } else if (z_angular > 0){
+                z_angular = z_angular*1.1   // already left: turn more
             } else {
-                z_angular = z_angular*1.1
+                z_angular = z_angular*0.9   // turning right: ease off
+                if (z_angular > -1){
+                    z_angular = 0;
+                }
             }
         break;
         case "s":
@@ -55,8 +59,13 @@ function updateSpeed(key){
         case "d":
             if (z_angular == 0){
                 z_angular = -1;
+            } else if (z_angular < 0){
+                z_angular = z_angular*1.1   // already right: turn more
             } else {
-                z_angular = z_angular*1.1
+                z_angular = z_angular*0.9   // turning left: ease off
+                if (z_angular < 1){
+                    z_angular = 0;
+                }
             }
         break;
     }
