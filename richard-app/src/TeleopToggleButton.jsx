@@ -3,9 +3,19 @@ import ToggleButton from '@mui/material/ToggleButton';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import KeyboardIcon from '@mui/icons-material/Keyboard';
 import SportsEsportsIcon from '@mui/icons-material/SportsEsports';
+import { useState } from 'react';
+
+let showSpeedTurn = () => {};
+
+export function UpdateGuiSpeedTurn (speedTurn){
+  console.log ("in guiudae: " + speedTurn.linear + " " + speedTurn.angular);
+  showSpeedTurn(speedTurn);
+}
 
 function TeleopToggleButton( {MessageToTerminal} ) {
   const [alignment, setAlignment] = React.useState('keyboard');
+  const [speedTurn, setSpeedTurn] = useState({linear: 0, angular: 0});
+  showSpeedTurn = setSpeedTurn
 
   // TODO: check that controller connected to laptop
   const handleChange = (event, newAlignment) => {
@@ -31,6 +41,7 @@ function TeleopToggleButton( {MessageToTerminal} ) {
         <ToggleButton value="controller"><SportsEsportsIcon /></ToggleButton>
       </ToggleButtonGroup>
       <p>Linear + angular x,y,z info here</p>
+      <p>{speedTurn.linear} {speedTurn.angular}</p>
     </section>
   );
 }

@@ -1,15 +1,17 @@
 import * as ROSLIB from "roslib";
-
+import { UpdateGuiSpeedTurn } from "./TeleopToggleButton";
 // ros2 launch rosbridge_server rosbridge_websocket_launch.xml
 
+// these vals with get overwritten after subscribing to topic
 let x_linear = 0; let y_linear = 0; let z_linear = 0;
 let x_angular = 0; let y_angular = 0; let z_angular = 0;
+let speedTurn = {linear: 0, angular: 0};
 
 var ros = new ROSLIB.Ros({
     url: "ws://localhost:9090"
 });
 
-// publishing to /cmd_vel topic once connected
+// publishing + subscribing to /cmd_vel topic once connected
 var teleop_publisher =  new ROSLIB.Topic({
     ros: ros,
     name: "/cmd_vel",
@@ -17,10 +19,13 @@ var teleop_publisher =  new ROSLIB.Topic({
 });
 
 teleop_publisher.subscribe(function (message) {
+    speedTurn = {linear: message.linear.x, angular: message.angular.z};
+    UpdateGuiSpeedTurn(speedTurn);
     console.log(
-        "Received message on " + teleop_publisher.name + ", linear_x: " + message.linear.x + " angular_z: " + message.angular.z
+        "Roslib message on " + teleop_publisher.name + ", linear_x: " + message.linear.x + " angular_z: " + message.angular.z
     );
 });
+
 
 // TODO: add limits
 // TODO: fix turning issue it continues turning in same direction
