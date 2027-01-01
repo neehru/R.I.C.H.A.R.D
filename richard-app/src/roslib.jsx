@@ -5,6 +5,8 @@ import { UpdateGuiSpeedTurn } from "./TeleopToggleButton";
 // these vals with get overwritten after subscribing to topic
 let x_linear = 0; let y_linear = 0; let z_linear = 0;
 let x_angular = 0; let y_angular = 0; let z_angular = 0;
+
+let currentSpeed = 0; let currentTurn = 0;
 let speedTurn = {};
 
 var ros = new ROSLIB.Ros({
@@ -18,11 +20,21 @@ var teleop_publisher =  new ROSLIB.Topic({
     messageType: "geometry_msgs/msg/Twist"
 });
 
-teleop_publisher.subscribe(function (message) {
-    x_linear = message.linear.x;
-    z_angular = message.angular.z;
-    speedTurn = {linear: x_linear, angular: z_angular};
-    UpdateGuiSpeedTurn(speedTurn);
+var odom_listener = new ROSLIB.Topic({
+    ros: ros,
+    name: "/rover_controller/odom",
+    messageType: "nav_msgs/msg/Odometry"
+});
+
+odom_listener.subscribe(function (message) {
+    if (currentSpeed != message.twist.twist.linear.x.toFixed(2) || 
+        currentTurn != message.twist.twist.angular.z.toFixed(2)){
+        currentSpeed = message.twist.twist.linear.x.toFixed(2);
+        currentTurn = message.twist.twist.angular.z.toFixed(2);
+        speedTurn = {linear: currentSpeed, angular: currentTurn};
+        UpdateGuiSpeedTurn(speedTurn);
+
+    }
 });
 
 
