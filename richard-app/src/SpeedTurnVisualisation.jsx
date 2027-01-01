@@ -6,7 +6,7 @@ let maxSpeed = 5; let maxTurn = 5;
 function SpeedTurnVisualisation( { speedTurn }){
 
     function DrawSpeedVisualisation(canvas, speed){
-        if (canvas != null && speed != 0.00){
+        if (canvas != null){
             // let canvas = document.getElementById("speedCanvas");
             let ctx = canvas.getContext("2d");
             ctx.fillStyle = "red";
