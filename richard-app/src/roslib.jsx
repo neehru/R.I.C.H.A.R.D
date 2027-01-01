@@ -29,8 +29,17 @@ var odom_listener = new ROSLIB.Topic({
 odom_listener.subscribe(function (message) {
     if (currentSpeed != message.twist.twist.linear.x.toFixed(2) || 
         currentTurn != message.twist.twist.angular.z.toFixed(2)){
+
         currentSpeed = message.twist.twist.linear.x.toFixed(2);
         currentTurn = message.twist.twist.angular.z.toFixed(2);
+
+        if (currentSpeed == -0.00){
+            currentSpeed = 0.00;
+        }
+
+        if (currentTurn == -0.00){
+            currentTurn = 0.00;
+        }
         speedTurn = {linear: currentSpeed, angular: currentTurn};
         UpdateGuiSpeedTurn(speedTurn);
 
